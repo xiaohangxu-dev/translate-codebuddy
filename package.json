@@ -1,0 +1,133 @@
+{
+  "name": "translate",
+  "displayName": "腾讯云翻译",
+  "description": "使用腾讯云 API 进行文本翻译",
+  "version": "0.0.1",
+  "publisher": "xiaohangxu",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:translate.translate"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "translate.translate",
+        "title": "翻译"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "translate.translate",
+          "when": "editorHasSelection",
+          "group": "navigation@1"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "translate.translate",
+        "key": "ctrl+shift+t",
+        "mac": "cmd+shift+t",
+        "when": "editorHasSelection"
+      }
+    ],
+    "configuration": {
+      "title": "腾讯云翻译",
+      "properties": {
+        "translate.secretId": {
+          "type": "string",
+          "default": "",
+          "description": "腾讯云 SecretId"
+        },
+        "translate.secretKey": {
+          "type": "string",
+          "default": "",
+          "description": "腾讯云 SecretKey"
+        },
+        "translate.region": {
+          "type": "string",
+          "default": "ap-guangzhou",
+          "description": "腾讯云区域",
+          "enum": [
+            "ap-guangzhou",
+            "ap-shanghai",
+            "ap-beijing",
+            "ap-chengdu",
+            "ap-hongkong",
+            "ap-singapore"
+          ]
+        },
+        "translate.defaultSourceLang": {
+          "type": "string",
+          "default": "auto",
+          "description": "默认源语言 (auto 为自动检测)"
+        },
+        "translate.defaultTargetLang": {
+          "type": "string",
+          "default": "zh",
+          "description": "默认目标语言",
+          "enum": [
+            "zh",
+            "en",
+            "ja",
+            "ko",
+            "fr",
+            "de",
+            "es",
+            "it",
+            "ru",
+            "pt"
+          ],
+          "enumDescriptions": [
+            "中文",
+            "英文",
+            "日文",
+            "韩文",
+            "法文",
+            "德文",
+            "西班牙文",
+            "意大利文",
+            "俄文",
+            "葡萄牙文"
+          ]
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.2",
+    "eslint": "^9.39.2",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.52.0"
+  },
+  "dependencies": {
+    "tencentcloud-sdk-nodejs-tmt": "^4.1.134"
+  }
+}
